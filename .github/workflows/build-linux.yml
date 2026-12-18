@@ -81,6 +81,10 @@ jobs:
           # CPU base x86-64: evita AVX2/FMA/BMI2 para PCs antiguos
           # (ej. AMD E1-2100 / Toshiba Satellite C70D-B).
           RUSTFLAGS: "-C target-cpu=x86-64"
+          # SQLite (C) tambien debe ser CPU base: el default del runner
+          # emite FMA/BMI2 en funciones como dekkerMul2 y ctimeFunc.
+          CFLAGS: "-march=x86-64"
+          CXXFLAGS: "-march=x86-64"
           # Tauri exige la privada porque tauri.conf.json declara la pubkey
           # del updater. Igualmente firma el .deb (no usamos el .sig en
           # latest.json — el .deb queda solo para descarga manual).
