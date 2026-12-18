@@ -74,6 +74,9 @@ jobs:
           # ARKA_LICENSE_SECRET (HMAC v1). build.rs panicea si no está
           # definido en perfil release.
           ARKA_LICENSE_PUBKEY: ${{ secrets.ARKA_LICENSE_PUBKEY }}
+          # CPU base x86-64: evita AVX2/FMA/BMI2 para PCs antiguos
+          # (ej. AMD E1-2100 / Toshiba Satellite C70D-B).
+          RUSTFLAGS: "-C target-cpu=x86-64"
           # Tauri exige la privada porque tauri.conf.json declara la pubkey
           # del updater. Igualmente firma el .deb (no usamos el .sig en
           # latest.json — el .deb queda solo para descarga manual).
