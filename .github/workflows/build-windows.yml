@@ -56,6 +56,9 @@ jobs:
           # ARKA_LICENSE_SECRET (HMAC v1). build.rs panicea si no está
           # definido en perfil release.
           ARKA_LICENSE_PUBKEY: ${{ secrets.ARKA_LICENSE_PUBKEY }}
+          # CPU base x86-64: evita AVX2/FMA/BMI2 para PCs antiguos
+          # (ej. AMD E1-2100 / Toshiba Satellite C70D-B).
+          RUSTFLAGS: "-C target-cpu=x86-64"
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: npm run tauri -- build --target x86_64-pc-windows-msvc
