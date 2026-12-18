@@ -62,6 +62,10 @@ jobs:
           # CPU base x86-64: evita AVX2/FMA/BMI2 para PCs antiguos
           # (ej. AMD E1-2100 / Toshiba Satellite C70D-B).
           RUSTFLAGS: "-C target-cpu=x86-64"
+          # SQLite (C) tambien debe ser CPU base: el default del runner
+          # emite FMA/BMI2 en funciones como dekkerMul2 y ctimeFunc.
+          CFLAGS: "-march=x86-64"
+          CXXFLAGS: "-march=x86-64"
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: npm run tauri -- build --target x86_64-pc-windows-msvc
